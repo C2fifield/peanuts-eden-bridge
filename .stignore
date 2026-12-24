@@ -1,0 +1,4 @@
+# Per-machine runtime files must not roam the mesh. bridge.log DOES sync on purpose:
+# it is the remote-visibility channel (tail it from any device in this folder).
+/state/state.txt
+/state/bridge.lock

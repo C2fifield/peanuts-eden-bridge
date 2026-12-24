@@ -1,0 +1,2 @@
+# Runtime state: per-machine hashes, PID lock, and the bridge log. Never commit.
+state/
