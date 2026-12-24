@@ -1,4 +1,4 @@
-# peanuts-bridge.ps1 - two-way save bridge: Peanuts Native (AYN Thor) <-> Eden.
+# peanuts-eden-bridge.ps1 - two-way save bridge: Peanuts Native (AYN Thor) <-> Eden.
 # Runs on the always-on Windows Server, where syncthing already delivers both roots.
 #
 # Design (converged 2026-12-24, pilot-verified):
@@ -14,7 +14,7 @@
 #
 # First run note: sets that exist on both sides with DIFFERENT content at first observation
 # are logged and left alone until one side changes (or are resolved with -ForceFrom).
-# Manual resolve:  .\peanuts-bridge.ps1 -Once -ForceFrom peanuts -ForceTitle 010069401ADB8000
+# Manual resolve:  .\peanuts-eden-bridge.ps1 -Once -ForceFrom peanuts -ForceTitle 010069401ADB8000
 
 param(
     [switch]$Once,        # single pass (for Task Scheduler); default loops forever
@@ -28,7 +28,7 @@ $ErrorActionPreference = 'Stop'
 # Site-specific values live in config.ps1 next to this script; see README.md.
 $configPath = Join-Path $PSScriptRoot 'config.ps1'
 if (-not (Test-Path -LiteralPath $configPath)) {
-    Write-Host "config.ps1 not found next to peanuts-bridge.ps1 - edit it for your site first (see README.md)." -ForegroundColor Red
+    Write-Host "config.ps1 not found next to peanuts-eden-bridge.ps1 - edit it for your site first (see README.md)." -ForegroundColor Red
     exit 1
 }
 . $configPath
@@ -236,7 +236,7 @@ if (-not $stale) {
     $stale = [int]::TryParse($txt, [ref]$owner) -and -not (Get-Process -Id $owner -ErrorAction SilentlyContinue)
 }
 if (-not $stale) {
-    Log "another peanuts-bridge instance is already running (lock: $lockFile) - exiting"
+    Log "another peanuts-eden-bridge instance is already running (lock: $lockFile) - exiting"
     return
 }
 Set-Content -LiteralPath $lockFile -Value $PID

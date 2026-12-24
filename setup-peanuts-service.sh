@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# setup-peanuts-service.sh - install peanuts-bridge as a systemd USER service (Linux twin
+# setup-peanuts-service.sh - install peanuts-eden-bridge as a systemd USER service (Linux twin
 # of setup-peanuts-task.ps1). Runs unprivileged: the unit lives in ~/.config/systemd/user,
 # and `loginctl enable-linger` makes it start at boot without anyone logged in.
 # The bridge runs as your user, so it can only touch files you own - same blast radius
@@ -17,7 +17,7 @@ if [[ $HERE == *[[:space:]]* ]]; then
     echo "WARNING: package path contains spaces ($HERE) - systemd ExecStart does not like them; move the folder." >&2
 fi
 
-# Make every sibling script executable (the unit starts peanuts-bridge.sh directly).
+# Make every sibling script executable (the unit starts peanuts-eden-bridge.sh directly).
 for f in "$HERE"/*.sh; do [[ -f $f ]] && chmod +x -- "$f"; done
 
 . "$HERE/config.sh"
@@ -48,14 +48,14 @@ fi
 
 # --- unit --------------------------------------------------------------------------------
 UNIT_DIR="$HOME/.config/systemd/user"
-UNIT="$UNIT_DIR/peanuts-bridge.service"
+UNIT="$UNIT_DIR/peanuts-eden-bridge.service"
 mkdir -p "$UNIT_DIR"
 cat > "$UNIT" <<EOF
 [Unit]
-Description=peanuts-bridge - Peanuts Native <-> Eden save bridge
+Description=peanuts-eden-bridge - Peanuts Native <-> Eden save bridge
 
 [Service]
-ExecStart=$HERE/peanuts-bridge.sh
+ExecStart=$HERE/peanuts-eden-bridge.sh
 Restart=on-failure
 RestartSec=30
 
@@ -70,8 +70,8 @@ if ! systemctl --user daemon-reload 2>/dev/null; then
     echo "  export XDG_RUNTIME_DIR=/run/user/$(id -u)" >&2
     exit 1
 fi
-if ! systemctl --user enable --now peanuts-bridge.service; then
-    echo "enable/start failed - check: systemctl --user status peanuts-bridge" >&2
+if ! systemctl --user enable --now peanuts-eden-bridge.service; then
+    echo "enable/start failed - check: systemctl --user status peanuts-eden-bridge" >&2
     exit 1
 fi
 
@@ -92,9 +92,9 @@ sleep 3
 if [[ -f "$STATE_DIR/bridge.log" ]]; then
     tail -n 20 "$STATE_DIR/bridge.log"
 else
-    echo "(no log lines yet - check: systemctl --user status peanuts-bridge)"
+    echo "(no log lines yet - check: systemctl --user status peanuts-eden-bridge)"
 fi
 echo
 echo "Success looks like: '=== bridge start ===' + \"trigger mode '$TRIGGER_MODE'\" + a first pass line."
-echo "Logs:   journalctl --user -u peanuts-bridge -f   (or tail $STATE_DIR/bridge.log)"
-echo "Status: systemctl --user status peanuts-bridge"
+echo "Logs:   journalctl --user -u peanuts-eden-bridge -f   (or tail $STATE_DIR/bridge.log)"
+echo "Status: systemctl --user status peanuts-eden-bridge"

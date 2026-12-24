@@ -1,12 +1,12 @@
-# setup-peanuts-task.ps1 - (re)create the peanuts-bridge scheduled task from this folder's location.
+# setup-peanuts-task.ps1 - (re)create the peanuts-eden-bridge scheduled task from this folder's location.
 # Run as Administrator:  powershell -NoProfile -ExecutionPolicy Bypass -File .\setup-peanuts-task.ps1
 # Registers: at startup, SYSTEM, no execution-time limit, single instance. The task points at
-# peanuts-bridge.ps1 in THIS folder, so the package can live anywhere on the machine.
+# peanuts-eden-bridge.ps1 in THIS folder, so the package can live anywhere on the machine.
 # Before registering: stops any existing instance (never two loops), and carries over
 # state.txt from config's $LegacyStateDir once. Then starts the task and prints the verdict.
 
 $ErrorActionPreference = 'Stop'
-$TaskName = 'peanuts-bridge'
+$TaskName = 'peanuts-eden-bridge'
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
@@ -14,7 +14,7 @@ if (-not $isAdmin) {
     exit 1
 }
 
-$BridgeScript = Join-Path $PSScriptRoot 'peanuts-bridge.ps1'
+$BridgeScript = Join-Path $PSScriptRoot 'peanuts-eden-bridge.ps1'
 $configPath   = Join-Path $PSScriptRoot 'config.ps1'
 foreach ($f in @($BridgeScript, $configPath)) {
     if (-not (Test-Path -LiteralPath $f)) { Write-Host "Missing: $f" -ForegroundColor Red; exit 1 }

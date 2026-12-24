@@ -1,4 +1,4 @@
-# config.ps1 - site-specific settings for peanuts-bridge. Edit these on the machine
+# config.ps1 - site-specific settings for peanuts-eden-bridge. Edit these on the machine
 # that RUNS the bridge; the scripts find this file next to themselves, so the package
 # folder can live anywhere (no spaces in the path recommended).
 

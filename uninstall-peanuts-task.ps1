@@ -1,11 +1,11 @@
-# uninstall-peanuts-task.ps1 - one-shot: stop and remove the peanuts-bridge scheduled task.
+# uninstall-peanuts-task.ps1 - one-shot: stop and remove the peanuts-eden-bridge scheduled task.
 # Run from the package folder as Administrator:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall-peanuts-task.ps1
 # Touches only the task registration and any running bridge process. Deliberately left
 # alone: your saves, the package's state/ folder (log/state/lock), and the scripts here.
 
 $ErrorActionPreference = 'Stop'
-$TaskName = 'peanuts-bridge'
+$TaskName = 'peanuts-eden-bridge'
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
@@ -37,11 +37,11 @@ if (Test-Path -LiteralPath $lock) {
     if ([int]::TryParse($txt, [ref]$ownerPid) -and (Get-Process -Id $ownerPid -ErrorAction SilentlyContinue)) {
         $cl = ''
         try { $cl = (Get-CimInstance Win32_Process -Filter "ProcessId=$ownerPid" -ErrorAction Stop).CommandLine } catch { }
-        if ($cl -like '*peanuts-bridge*') {
+        if ($cl -like '*peanuts-eden-bridge*') {
             Stop-Process -Id $ownerPid -Force
             Write-Host "Killed stray bridge process PID $ownerPid."
         } else {
-            Write-Host "Warning: lock names live PID $ownerPid but it is not a peanuts-bridge process (reused PID?) - left alone." -ForegroundColor Yellow
+            Write-Host "Warning: lock names live PID $ownerPid but it is not a peanuts-eden-bridge process (reused PID?) - left alone." -ForegroundColor Yellow
         }
     }
 }

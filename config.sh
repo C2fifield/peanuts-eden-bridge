@@ -1,4 +1,4 @@
-# config.sh - site-specific settings for the LINUX variant of peanuts-bridge.
+# config.sh - site-specific settings for the LINUX variant of peanuts-eden-bridge.
 # Twin of config.ps1: same values, same meanings. Edit on the machine that RUNS the
 # bridge; the scripts find this file next to themselves, so the package folder can
 # live anywhere (no spaces in the path recommended). Requires bash 4+.

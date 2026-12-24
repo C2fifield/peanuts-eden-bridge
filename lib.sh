@@ -1,7 +1,7 @@
 # lib.sh - shared helpers for the Linux bridge scripts (sourced, never run directly).
 # Requires config.sh to have been sourced first (IGNORE_PATTERNS / validation values).
 
-# Glob-match a name against $IGNORE_PATTERNS (parity: Is-Ignored in peanuts-bridge.ps1)
+# Glob-match a name against $IGNORE_PATTERNS (parity: Is-Ignored in peanuts-eden-bridge.ps1)
 is_ignored() {
     local n="$1" p
     for p in "${IGNORE_PATTERNS[@]}"; do [[ $n == $p ]] && return 0; done
@@ -34,7 +34,7 @@ hash_dir() {
     return "${PIPESTATUS[0]}"
 }
 
-# Same checks peanuts-bridge.ps1 runs on config.ps1, adapted to the Linux names.
+# Same checks peanuts-eden-bridge.ps1 runs on config.ps1, adapted to the Linux names.
 validate_config() {
     [[ -n ${PEANUTS_ROOT:-} ]] || { echo "config: PEANUTS_ROOT is empty - set it in config.sh first (see README.md)." >&2; exit 1; }
     [[ -n ${EDEN_SAVE_ROOT:-} ]] || { echo "config: EDEN_SAVE_ROOT is empty - set it in config.sh first (see README.md)." >&2; exit 1; }

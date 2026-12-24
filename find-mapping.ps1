@@ -28,7 +28,7 @@ if (-not (Test-Path -LiteralPath $EdenSaveRoot)) {
     exit 1
 }
 
-# --- helpers (mirror peanuts-bridge.ps1; keep ignore list and hashing in parity) ---
+# --- helpers (mirror peanuts-eden-bridge.ps1; keep ignore list and hashing in parity) ---
 function Is-Ignored([string]$name) {
     foreach ($p in $IgnorePatterns) { if ($name -like $p) { return $true } }
     return $false

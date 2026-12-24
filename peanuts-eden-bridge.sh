@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# peanuts-bridge.sh - Linux twin of peanuts-bridge.ps1: two-way save bridge between
+# peanuts-eden-bridge.sh - Linux twin of peanuts-eden-bridge.ps1: two-way save bridge between
 # Peanuts Native (Switch ports on Android, e.g. AYN Thor) and Eden, connected through
 # an existing syncthing mesh by one designated machine.
 #
@@ -18,12 +18,12 @@
 #
 # First run note: sets that exist on both sides with DIFFERENT content at first
 # observation are logged and left alone until one side changes (or are resolved with
-# --force-from). Manual resolve: ./peanuts-bridge.sh --once --force-from peanuts --force-title 010069401ADB8000
+# --force-from). Manual resolve: ./peanuts-eden-bridge.sh --once --force-from peanuts --force-title 010069401ADB8000
 
 set -o pipefail
 
 if (( BASH_VERSINFO[0] < 4 )); then
-    echo "peanuts-bridge needs bash 4+ (found $BASH_VERSION)" >&2
+    echo "peanuts-eden-bridge needs bash 4+ (found $BASH_VERSION)" >&2
     exit 1
 fi
 
@@ -36,7 +36,7 @@ while (($#)); do
         --force-title) FORCE_TITLE="${2:?--force-title needs a value}"; shift ;;
         -h|--help)
             cat <<'USAGE'
-usage: peanuts-bridge.sh [--once] [--force-from peanuts|eden] [--force-title <16-hex>]
+usage: peanuts-eden-bridge.sh [--once] [--force-from peanuts|eden] [--force-title <16-hex>]
   (no flags)                          run the bridge loop forever (what the service does)
   --once                              single pass, then exit (sanity check / manual resolve)
   --force-from + --force-title        manually resolve one title: overwrite every save set
@@ -52,7 +52,7 @@ done
 # --- config ---------------------------------------------------------------
 HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 if [[ ! -f "$HERE/config.sh" ]]; then
-    echo "config.sh not found next to peanuts-bridge.sh - edit it for your site first (see README.md)." >&2
+    echo "config.sh not found next to peanuts-eden-bridge.sh - edit it for your site first (see README.md)." >&2
     exit 1
 fi
 . "$HERE/config.sh"
@@ -305,7 +305,7 @@ pass_once() {
 # takeover dance the PS version needs simply doesn't exist here.
 exec 9> "$LOCK_FILE"
 if ! flock -n 9; then
-    log "another peanuts-bridge instance is already running (lock: $LOCK_FILE) - exiting"
+    log "another peanuts-eden-bridge instance is already running (lock: $LOCK_FILE) - exiting"
     exit 0
 fi
 printf '%s\n' "$$" >&9

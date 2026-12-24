@@ -1,4 +1,4 @@
-# peanuts-bridge
+# peanuts-eden-bridge
 
 Two-way game-save bridge between **Peanuts Native** (Switch ports on Android, e.g. AYN
 Thor) and **Eden**, connected through an existing syncthing mesh by a watcher on one
@@ -6,7 +6,7 @@ always-on machine. Play on either side; the other receives it. No export/import 
 
 ```
 [Thor] Peanuts Saves folder --syncthing--> bridge machine: <PeanutsRoot>
-                                                  |  peanuts-bridge (this package)
+                                                  |  peanuts-eden-bridge (this package)
              eden tree <--syncthing-- bridge machine: <EdenSaveRoot>
                 |
            your other devices
@@ -95,10 +95,10 @@ and meanings as `config.ps1`, shell syntax):
 4. Install — no admin rights needed (it's a user service):
    `bash setup-peanuts-service.sh`
    Checks dependencies and prints install commands for anything missing, writes
-   `~/.config/systemd/user/peanuts-bridge.service`, enables + starts it, and turns on
+   `~/.config/systemd/user/peanuts-eden-bridge.service`, enables + starts it, and turns on
    linger so the bridge runs at boot without a login. Prints the log tail; success =
    `=== bridge start ===` plus `trigger mode '...'` and a first pass line.
-5. Logs: `journalctl --user -u peanuts-bridge -f`, or `tail state/bridge.log`.
+5. Logs: `journalctl --user -u peanuts-eden-bridge -f`, or `tail state/bridge.log`.
 
 Linux-only implementation differences (behavior is identical): the lock is `flock`
 (kernel-released — no stale-PID takeover), copying is `rsync`, watching is `inotifywait`
@@ -139,11 +139,11 @@ treat `$DefaultProfile` as an assumption to verify, not a given.
 | symptom | meaning |
 |---|---|
 | `roots not ready` lines at boot | bridge started before syncthing/the drive was ready; it retries every 30 s and self-heals — ignore until watching starts |
-| `another peanuts-bridge instance is already running` | the guard working; check the PID in `state/bridge.lock` if nothing should be running |
+| `another peanuts-eden-bridge instance is already running` | the guard working; check the PID in `state/bridge.lock` if nothing should be running |
 | CONFLICT for sets you know are identical | cold state recording first observations — harmless, one round, then quiet |
 | Sync silent although a side changed | in watch/both mode a watcher may have missed a burst (FSW drops events silently under load); the timed sweep bounds staleness to `$BackstopSeconds` (watch) or `$PollSeconds` (both) — or switch to poll mode if your roots live on a network share. Check the log for `ERROR loop`/`ERROR pass` lines |
 | Task shows Running, no log lines | the task definition went bad (GUI XML-edit quirks); rerun setup from this folder — the scripts bypass the GUI editor entirely |
-| Service won't start or keeps restarting (Linux) | `journalctl --user -u peanuts-bridge -n 50`; config errors print one line; missing inotifywait → install `inotify-tools` or set `$TRIGGER_MODE='poll'` |
+| Service won't start or keeps restarting (Linux) | `journalctl --user -u peanuts-eden-bridge -n 50`; config errors print one line; missing inotifywait → install `inotify-tools` or set `$TRIGGER_MODE='poll'` |
 | Bridge silent after reboot (Linux) | linger probably off → `loginctl enable-linger $USER` (setup tries this and prints the sudo command if it can't) |
 
 ## Uninstall
